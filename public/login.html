@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login / Sign Up | TsD Technology</title>
+  <meta name="description" content="TsD Technology অ্যাকাউন্টে লগইন করুন।">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main class="wrap section">
+    <div class="auth-box">
+      <div class="tabs">
+        <button id="tab-login" type="button">Login</button>
+        <button id="tab-signup" type="button">Sign Up</button>
+      </div>
+      <h1 id="auth-title"></h1>
+      <p id="inapp-note" class="warning" hidden>Facebook বা Instagram-এর ভেতর থেকে Google লগইন কাজ করে না। মেনু থেকে “Open in browser” চাপুন।</p>
+      <button id="google-btn" type="button" class="btn btn-google btn-block">Continue with Google</button>
+      <p class="divider">অথবা ইমেইল দিয়ে</p>
+      <form id="auth-form" class="form">
+        <label id="name-field">Name<input name="name" autocomplete="name" maxlength="80"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" minlength="6" required></label>
+        <button id="auth-submit" class="btn btn-block" type="submit"></button>
+      </form>
+      <button id="forgot-btn" type="button" class="link-btn">পাসওয়ার্ড ভুলে গেছেন?</button>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/auth-page.js"></script>
+</body>
+</html>

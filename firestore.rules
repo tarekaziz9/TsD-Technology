@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // অ্যাডমিন = নির্দিষ্ট ইমেইল + ভেরিফাইড
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'tsdtarekofficial@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function validText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function validProduct(d) {
+      return d.keys().hasOnly(['name', 'price', 'category', 'description', 'imageUrl', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'price', 'category', 'description', 'imageUrl', 'createdAt'])
+        && validText(d.name, 100)
+        && validText(d.category, 40)
+        && validText(d.description, 1000)
+        && validText(d.imageUrl, 300000)
+        && d.price is number && d.price > 0 && d.price <= 1000000;
+    }
+
+    // কাস্টমার যেন দাম, নাম বা স্ট্যাটাস বদলে অর্ডার করতে না পারে
+    function validOrder(d) {
+      let fields = ['userId', 'customerName', 'phone', 'email', 'productId', 'productName',
+                    'price', 'paymentMethod', 'trxId', 'status', 'createdAt'];
+      let product = get(/databases/$(database)/documents/products/$(d.productId)).data;
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.userId == request.auth.uid
+        && d.status == 'pending'
+        && d.createdAt == request.time
+        && validText(d.customerName, 80)
+        && d.phone is string && d.phone.matches('^01[3-9][0-9]{8}$')
+        && validText(d.email, 120)
+        && d.trxId is string && d.trxId.matches('^[A-Z0-9]{4,30}$')
+        && d.paymentMethod in ['bKash Merchant (Payment)', 'bKash (Send Money)',
+                               'Nagad (Send Money)', 'Rocket (Send Money)']
+        && d.productName == product.name
+        && d.price == product.price;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && validProduct(request.resource.data);
+      allow update: if isAdmin() && validProduct(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn() && validOrder(request.resource.data);
+      // শুধু অ্যাডমিন, এবং শুধু স্ট্যাটাস বদলাতে পারবে
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['pending', 'completed', 'cancelled'];
+      allow delete: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == userId);
+      allow create, update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'email', 'createdAt', 'lastLoginAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80;
+    }
+  }
+}

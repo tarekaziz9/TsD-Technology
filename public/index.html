@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TsD Technology | প্রিমিয়াম অ্যাপস ও ডিজিটাল প্রোডাক্ট</title>
+  <meta name="description" content="TsD Technology থেকে প্রিমিয়াম অ্যাপস ও ডিজিটাল প্রোডাক্ট কিনুন। bKash, Nagad ও Rocket পেমেন্ট, WhatsApp-এ ডেলিভারি।">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>প্রিমিয়াম অ্যাপস, সরাসরি আপনার WhatsApp-এ</h1>
+          <p>পছন্দের অ্যাপ বেছে নিন, bKash, Nagad বা Rocket-এ পেমেন্ট করুন, আর ফাইল বুঝে নিন সরাসরি আমাদের কাছ থেকে।</p>
+          <a class="btn btn-lg" href="#products">অ্যাপগুলো দেখুন</a>
+        </div>
+        <ol class="flow" aria-label="যেভাবে অর্ডার করবেন">
+          <li><strong>অ্যাপ বেছে নিন</strong><span>Buy Now চাপুন, নাম, মোবাইল ও Gmail দিন।</span></li>
+          <li><strong>পেমেন্ট করুন</strong><span>টাকা পাঠিয়ে Transaction ID বা Last 4 Digits লিখুন।</span></li>
+          <li><strong>ফাইল বুঝে নিন</strong><span>WhatsApp-এ মেসেজ পাঠান। যাচাইয়ের পর ডেলিভারি।</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="products" class="wrap section">
+      <div class="section-head">
+        <h2>আমাদের প্রোডাক্ট</h2>
+        <input id="search" type="search" placeholder="অ্যাপ খুঁজুন" aria-label="অ্যাপ খুঁজুন">
+      </div>
+      <div id="categories" class="chips"></div>
+      <div id="product-list"><div class="empty">প্রোডাক্ট লোড হচ্ছে…</div></div>
+    </section>
+  </main>
+
+  <dialog id="checkout" aria-labelledby="checkout-title">
+    <div class="dialog-head">
+      <h2 id="checkout-title">Checkout</h2>
+      <button id="close-checkout" type="button" class="btn btn-ghost btn-sm">Close</button>
+    </div>
+    <div id="checkout-product" class="checkout-product"></div>
+    <ol id="steps" class="steps"><li>আপনার তথ্য</li><li>পেমেন্ট</li><li>কনফার্ম</li></ol>
+
+    <form id="details-form" class="form" novalidate>
+      <label>Name<input name="customerName" autocomplete="name" maxlength="80" required></label>
+      <label>Phone Number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="20" required></label>
+      <label>Email (Gmail)<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <button class="btn btn-block" type="submit">Proceed to Payment</button>
+    </form>
+
+    <form id="payment-form" class="form" novalidate hidden>
+      <p>যেকোনো একটি মাধ্যমে ঠিক <strong id="pay-amount" class="price"></strong> পাঠান।</p>
+      <fieldset id="methods" class="methods"><legend>পেমেন্ট মাধ্যম বেছে নিন</legend></fieldset>
+      <label>Transaction ID অথবা Last 4 Digits
+        <input name="trxId" autocomplete="off" maxlength="34" placeholder="যেমন: 9A7B6C5D4E অথবা 1234" required>
+        <small>Last 4 Digits দিলে যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ ৪টি সংখ্যা দিন।</small>
+      </label>
+      <div class="actions">
+        <button id="back-btn" class="btn btn-ghost" type="button">Back</button>
+        <button id="submit-order" class="btn grow" type="submit">Submit Order</button>
+      </div>
+    </form>
+
+    <div id="checkout-result" class="result" hidden></div>
+  </dialog>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
